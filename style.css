@@ -1,0 +1,185 @@
+:root {
+  --bg: #0a2a43;
+  --bg2: #12806f;
+  --sponge: #7fd8b0;
+  --choc: #2b7fd6;
+  --cream: #f2fbff;
+  --stripe: #7cc4ff;
+  --red: #d8fff0;                     /* text colour (pale mint) */
+  --script: "Pacifico", "Brush Script MT", "Lucida Handwriting", "Segoe Script", cursive;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--bg) 25%, #0b4f66 65%, var(--bg2) 120%);
+}
+
+/* soft candle-light halo behind the cake */
+body::before {
+  content: "";
+  position: fixed;
+  left: 50%; top: 36%;
+  width: 70vmin; height: 70vmin;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(140, 255, 220, .22), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+}
+body.playing::before { animation: halo 1.4s ease-out 4.1s forwards, breathe 4s ease-in-out 5.5s infinite; }
+@keyframes breathe { 50% { opacity: .65; transform: translate(-50%, -50%) scale(1.08); } }
+@keyframes halo { to { opacity: 1; } }
+
+/* ---------- cake (an SVG drawn by script.js) ---------- */
+#cake {
+  position: fixed;
+  left: 50%;
+  top: 57%;                           /* the plate sits at 57% of the screen */
+  width: clamp(280px, 66vmin, 600px);
+  aspect-ratio: 4 / 3;
+  transform: translate(-50%, -83.33%); /* plate is at y = 250 of 300 in the viewBox */
+  overflow: visible;
+  cursor: pointer;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+body.playing #cake { opacity: 1; }
+#cake .sponge { fill: var(--sponge); stroke: var(--sponge); stroke-width: 1.5; stroke-linejoin: round; }
+#cake .choc   { fill: var(--choc); }
+#cake .cream  { fill: var(--cream); stroke: var(--cream); stroke-width: 0; stroke-linejoin: round; }
+#cake #pile   { stroke-width: 1.5; }
+#cake .stripe { fill: var(--stripe); }
+
+/* ---------- confetti dots ---------- */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.piece {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0); }
+  8%   { opacity: .95; }
+  35%  { transform: translate3d(var(--sway), 38vh, 0); }
+  70%  { transform: translate3d(calc(var(--sway) * -.6), 76vh, 0); }
+  100% { opacity: .95; transform: translate3d(calc(var(--sway) * .5), 108vh, 0); }
+}
+
+/* ---------- typewriter message ---------- */
+.message {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 64%;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(12px, 2.7vw, 46px);
+  color: var(--red);
+  z-index: 4;
+  text-shadow: 0 0 18px rgba(140, 255, 220, .35);
+}
+.message.done { animation: bob 3.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: var(--red);
+  animation: blink 0.7s steps(1) infinite;
+}
+.caret.done { animation: blink 0.7s steps(1) 2, hide 0s 1.4s forwards; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes hide  { to { opacity: 0; } }
+
+/* ---------- credit ---------- */
+.credit {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: clamp(8px, 3vh, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(12px, 2.7vw, 46px);
+  color: var(--red);
+  white-space: nowrap;
+  z-index: 5;
+  opacity: 0;
+}
+body.playing .credit { animation: rise .9s ease-out 4.6s forwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.credit img {
+  width: clamp(48px, min(13vw, 22vh), 110px);
+  height: clamp(48px, min(13vw, 22vh), 110px);
+  border-radius: 4px;                  /* square with just a hint of rounding */
+  object-fit: cover;
+  border: 2px solid var(--stripe);
+}
+
+@media (prefers-reduced-motion: reduce) { .piece { display: none; } }
+
+/* ---------- start screen ---------- */
+#start {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(165deg, var(--bg) 25%, #0b4f66 65%, var(--bg2) 120%);
+  transition: opacity .6s ease, visibility .6s;
+}
+#start::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 22%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 78% 16%, #bff 0 2px, transparent 3px),
+    radial-gradient(circle at 32% 78%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 88% 70%, #cfe 0 2px, transparent 3px),
+    radial-gradient(circle at 55% 12%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 20% 52%, #bff 0 1px, transparent 2px),
+    radial-gradient(circle at 66% 86%, #fff 0 1.5px, transparent 2.5px);
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@keyframes twinkle { 50% { opacity: .35; } }
+#start.hide { opacity: 0; visibility: hidden; transform: scale(1.06); filter: blur(6px); }
+#start { transition: opacity .7s ease, visibility .7s, transform .7s ease, filter .7s ease; }
+#start.hide #startBtn { transform: scale(.9); opacity: 1; animation: none; }
+#startBtn { opacity: 0; animation: btnIn .8s ease-out .2s forwards, pulse 2s ease-out 1s infinite; }
+@keyframes btnIn { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; } }
+#startBtn {
+  font-family: var(--script);
+  font-size: clamp(20px, 4vw, 34px);
+  color: var(--bg);
+  background: var(--red);
+  border: 0;
+  border-radius: 999px;
+  padding: .55em 1.6em;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(140, 255, 220, .5);
+  transition: transform .2s ease;
+}
+#startBtn:hover { transform: scale(1.05); }
+#startBtn:focus-visible { outline: 3px solid var(--stripe); outline-offset: 4px; }
+@keyframes pulse { to { box-shadow: 0 0 0 24px rgba(140, 255, 220, 0); } }
+@media (prefers-reduced-motion: reduce) { #startBtn { animation: none; opacity: 1; } #start::before, .message.done, body.playing::before { animation: none; } body.playing .credit { animation: none; opacity: 1; } }

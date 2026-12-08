@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- start screen: the animation begins when the button is clicked -->
+  <div id="start">
+    <button id="startBtn" type="button">Open your surprise</button>
+  </div>
+
+  <!-- falling confetti dots (filled by script.js) -->
+  <div id="confetti" aria-hidden="true"></div>
+
+  <!-- the cake: every piece is animated frame by frame from script.js -->
+  <svg id="cake" viewBox="0 0 400 300" aria-label="Birthday cake" role="img">
+    <defs>
+      <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="3.5"/>
+      </filter>
+    </defs>
+
+    <rect id="plate" class="cream" rx="1.3"/>
+
+    <!-- layer 1: sponge, then chocolate frosting poured on top -->
+    <path id="s1" class="sponge"/>
+    <rect id="c1stream" class="choc"/>
+    <path id="c1blob" class="choc"/>
+    <circle id="c1curl" class="choc"/>
+    <rect id="c1band" class="choc"/>
+
+    <!-- layer 2 -->
+    <path id="s2" class="sponge"/>
+    <rect id="c2stream" class="choc"/>
+    <path id="c2blob" class="choc"/>
+    <circle id="c2curl" class="choc"/>
+    <rect id="c2band" class="choc"/>
+
+    <!-- layer 3 -->
+    <path id="s3" class="sponge"/>
+
+    <!-- vanilla frosting: stream -> pile -> flat layer with drips -->
+    <rect id="vstream" class="cream"/>
+    <path id="pile" class="cream"/>
+    <path id="icing" class="cream"/>
+    <g id="sprinkles"></g>
+
+    <!-- candle -->
+    <g id="candle">
+      <circle id="glow" r="9" fill="#ffd36b" opacity="0" filter="url(#glow)"/>
+      <rect id="candleBody" class="cream"/>
+      <rect class="stripe" id="st1"/>
+      <rect class="stripe" id="st2"/>
+      <rect class="stripe" id="st3"/>
+      <ellipse id="flame" fill="#ffc83d"/>
+      <ellipse id="flameCore" fill="#fff0a0"/>
+    </g>
+
+    <!-- sparks that burst when the flame lights -->
+    <g id="sparks"></g>
+  </svg>
+
+  <!-- typewriter message -->
+  <p class="message" id="message"><span id="typed"></span><span class="caret"></span></p>
+
+  <!-- credit -->
+  <footer class="credit">
+    <span>Made by : Ibraheem Ahmed</span>
+    <img src="cat.png" alt="A smiling orange cat in a wizard hat">
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

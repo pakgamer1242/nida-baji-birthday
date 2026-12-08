@@ -268,7 +268,8 @@ const dotColors = ["#ffffff", "#7fd8b0", "#7cc4ff", "#b6f5dc", "#4fa3ff", "#c8f0
 
 function makeConfetti(delayBase) {
   confetti.innerHTML = "";
-  for (let i = 0; i < 170; i++) {
+  const count = window.innerWidth < 600 ? 90 : 170;   // lighter on phones
+  for (let i = 0; i < count; i++) {
     const p = document.createElement("div");
     const size = 2 + Math.random() * 3;
     p.className = "piece";

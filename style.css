@@ -13,6 +13,9 @@
 
 html, body {
   height: 100%;
+  height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   overflow: hidden;
   background: linear-gradient(165deg, var(--bg) 25%, #0b4f66 65%, var(--bg2) 120%);
 }
@@ -111,7 +114,7 @@ body.playing #cake { opacity: 1; }
   position: fixed;
   left: 0;
   right: 0;
-  bottom: clamp(8px, 3vh, 24px);
+  bottom: max(clamp(8px, 3vh, 24px), env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -183,3 +186,29 @@ body.playing .credit { animation: rise .9s ease-out 4.6s forwards; }
 #startBtn:focus-visible { outline: 3px solid var(--stripe); outline-offset: 4px; }
 @keyframes pulse { to { box-shadow: 0 0 0 24px rgba(140, 255, 220, 0); } }
 @media (prefers-reduced-motion: reduce) { #startBtn { animation: none; opacity: 1; } #start::before, .message.done, body.playing::before { animation: none; } body.playing .credit { animation: none; opacity: 1; } }
+
+/* ---------- phones ---------- */
+#startBtn { min-height: 52px; }
+
+/* portrait (phones held upright): bigger cake, bigger wrapping text */
+@media (max-aspect-ratio: 1/1) {
+  #cake { width: clamp(280px, 90vw, 560px); top: 50%; }
+  .message {
+    top: 57%;
+    padding: 0 7vw;
+    white-space: normal;
+    text-wrap: balance;
+    min-height: 2.6em;                /* room for two lines so nothing jumps while typing */
+    font-size: clamp(22px, 7vw, 46px);
+    line-height: 1.3;
+  }
+  .credit { font-size: clamp(16px, 4.8vw, 30px); gap: 12px; }
+  .credit img { width: clamp(52px, 17vw, 96px); height: clamp(52px, 17vw, 96px); }
+}
+
+/* very short screens (phones held sideways) */
+@media (max-height: 460px) and (min-aspect-ratio: 1/1) {
+  .credit img { width: 44px; height: 44px; }
+  .credit { font-size: 16px; }
+  .message { font-size: clamp(14px, 3.2vw, 24px); }
+}
